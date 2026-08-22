@@ -25,7 +25,7 @@
 	  {"name": "Manon", "renderDetails": {"width": 1554, "height": 1178, "posX": -530, "posY": -90}},
 	  {"name": "Marisa", "renderDetails": {"width": 880, "height": 1167, "posX": -80, "posY": -150}},
 	  {"name": "Rashid", "renderDetails": {"width": 1320, "height": 1461, "posX": -300, "posY": -350}},
-	  {"name": "Ryu", "renderDetails": {"width": 710, "height": 1108, "posX": -100, "posY": -30}},
+	  {"name": "Ryu", "renderDetails": {"width": 810, "height": 1108, "posX": -200, "posY": -30}},
 	  {"name": "Sagat", "renderDetails": {"width": 851, "height": 1100, "posX": -200, "posY": -50}},
 	  {"name": "Terry", "renderDetails": {"width": 861, "height": 1305, "posX": -265, "posY": -140}},
 	  {"name": "Viper", "renderDetails": {"width": 697, "height": 1100, "posX": -100, "posY": -50}},

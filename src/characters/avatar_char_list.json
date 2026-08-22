@@ -1,0 +1,16 @@
+{
+	"characters": [
+	  {"name": "Aang", "renderDetails": {"width": 463, "height": 785, "posX": 0, "posY": 0}},
+	  {"name": "Avatar State Aang", "renderDetails": {"width": 463, "height": 785, "posX": 0, "posY": 0}},
+	  {"name": "Azula", "renderDetails": {"width": 463, "height": 785, "posX": 0, "posY": 0}},
+	  {"name": "Katara", "renderDetails": {"width": 463, "height": 785, "posX": 0, "posY": 0}},
+	  {"name": "Korra", "renderDetails": {"width": 463, "height": 785, "posX": 0, "posY": 0}},
+	  {"name": "Kyoshi", "renderDetails": {"width": 463, "height": 785, "posX": 0, "posY": 0}},
+	  {"name": "Nightmare Korra", "renderDetails": {"width": 463, "height": 785, "posX": 0, "posY": 0}},
+	  {"name": "Ozai", "renderDetails": {"width": 463, "height": 785, "posX": 0, "posY": 0}},
+	  {"name": "Sokka", "renderDetails": {"width": 463, "height": 785, "posX": 0, "posY": 0}},
+	  {"name": "Toph", "renderDetails": {"width": 463, "height": 785, "posX": 0, "posY": 0}},
+	  {"name": "Zaheer", "renderDetails": {"width": 463, "height": 785, "posX": 0, "posY": 0}},
+	  {"name": "Zuko", "renderDetails": {"width": 463, "height": 785, "posX": 0, "posY": 0}}
+	]
+}

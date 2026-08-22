@@ -387,7 +387,7 @@ export default {
         offscreenCtx.drawImage(mask, 0, 0, this.$refs.myCanvas.width, this.$refs.myCanvas.height);
         offscreenCtx.globalCompositeOperation = "source-over";
       } else {
-        if(game != 'sf6' && game != 'cotw') {
+        if(game != 'sf6' && game != 'cotw' && game != 'avatar') {
           offscreenCtx.drawImage(image, parseInt(renderDetails.posX) + xModifier + 20, parseInt(renderDetails.posY) + 10, renderDetails.width, renderDetails.height);
           offscreenCtx.globalCompositeOperation = "source-in";
           offscreenCtx.drawImage(mask, 0, 0, this.$refs.myCanvas.width, this.$refs.myCanvas.height);
