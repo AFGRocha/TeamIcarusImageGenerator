@@ -21,6 +21,9 @@ export default {
       qdLogo: new Image(),
       drawstepLogo: new Image(),
       twitterIcon: new Image(),
+      qcLogo: new Image(),
+      ifLogo: new Image(),
+      bnbLogo: new Image(),
       showSave: false,
     };
   },
@@ -34,6 +37,9 @@ export default {
     this.qdLogo.src = require("../assets/venues/qd.png");
     this.drawstepLogo.src = require("../assets/venues/drawstep.png");
     this.twitterIcon.src =  require("../assets/twitter_icon.png");
+    this.qcLogo.src = require("../assets/weekly_schedule/events/qc.png");
+    this.ifLogo.src = require("../assets/weekly_schedule/events/if.png");
+    this.bnbLogo.src = require("../assets/weekly_schedule/events/bnb.png");
   },
   methods: {
     async generateTop3(form) {
@@ -343,6 +349,132 @@ export default {
           }
         }
       }
+
+      this.showSave = true;
+
+    },
+    async generateWeeklySchedule(form) {
+      const canvas = this.$refs.myCanvas;
+      canvas.width = 1600
+      canvas.height = 900
+      const ctx = canvas.getContext("2d");
+
+      console.log(form)
+
+      const monthNames = [
+        "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+        "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
+      ];
+      const weekdayNames = [
+        "DOMINGO", "SEGUNDA", "TERÇA", "QUARTA", "QUINTA", "SEXTA", "SÁBADO"
+      ];
+      const gameLabels = {
+        smash: "Smash Ultimate",
+        roa2: "Rivals 2",
+        sf6: "Street Fighter 6",
+        gbvsr: "Granblue Fantasy Versus Rising",
+        ggst: "Guilty Gear Strive",
+        tekken8: "Tekken 8",
+        uni2: "Under Night In-Birth Sys:Celes",
+      };
+      const eventDetails = {
+        "Quebra Comandos": { venue: "Quebra-Dados", city: "Porto", time: "19:00H", logo: "qcLogo" },
+        "Invicta Fighters": { venue: "Quebra-Dados", city: "Porto", time: "14:30H", logo: "ifLogo" },
+        "Smash Na Invicta": { venue: "Quebra-Dados", city: "Porto", time: "14:30H", logo: "ifLogo" },
+        "Bujas & Braga": { venue: "Drawstep", city: "Braga", time: "15:00H", logo: "bnbLogo" },
+      };
+
+      const parseDate = (value) => {
+        if (!value) {
+          return null;
+        }
+
+        const parsed = new Date(`${value}T00:00:00`);
+        if (Number.isNaN(parsed.getTime())) {
+          return null;
+        }
+
+        return parsed;
+      };
+
+      const formatPtDate = (date) => {
+        return `${date.getDate()} de ${monthNames[date.getMonth()]} de ${date.getFullYear()}`;
+      };
+
+
+      const drawEventBlock = (eventName, eventDateString, eventEdition, selectedGames, blockTopY) => {
+        const eventDate = parseDate(eventDateString);
+        const eventInfo = eventDetails[eventName] || { venue: "", city: "", time: "", logo: null };
+        const games = Array.isArray(selectedGames)
+          ? selectedGames.map((gameKey) => gameLabels[gameKey] || gameKey)
+          : [];
+
+        const dayNumber = eventDate ? String(eventDate.getDate()) : "--";
+        const weekDay = eventDate ? weekdayNames[eventDate.getDay()] : "";
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#FFD25D";
+        ctx.font = '111px "Gobold Bold"';
+        ctx.fillText(dayNumber, 260, blockTopY + 174);
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = '34px "Gobold Bold"';
+        ctx.fillText(weekDay, 260, blockTopY + 220);
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#FFFFFF";  
+        ctx.font = '46px "Gobold Bold"';
+        ctx.fillText(`${eventName} #${eventEdition}`.toLocaleUpperCase(), 395, blockTopY + 110);
+        
+
+        ctx.font = '30px "Gobold Bold"';
+        ctx.fillText(eventInfo.venue, 395, blockTopY + 185);
+        // drawFittedText(eventInfo.venue, 385, blockTopY + 126, 550, 58, '"Bebas Neue"');
+
+        const cityLine = eventInfo.time
+          ? `${eventInfo.city} - ${eventInfo.time}`
+          : eventInfo.city;
+        ctx.fillText(cityLine, 395, blockTopY + 225);
+
+        if (eventInfo.logo && this[eventInfo.logo]) {
+          ctx.drawImage(this[eventInfo.logo], 900, blockTopY + 53);
+        }
+
+        ctx.textAlign = "left";
+        ctx.font = '32px "Gobold Bold"';
+        ctx.fillText(games.length > 1 ? "JOGOS:" : "JOGO:", 1170, blockTopY + 92);
+
+      };
+
+      const firstDate = parseDate(form.event1date);
+      const secondDate = parseDate(form.event2date);
+      const baseDate = firstDate || secondDate || new Date();
+
+      const weekStart = new Date(baseDate);
+      const weekDay = (weekStart.getDay() + 6) % 7;
+      weekStart.setDate(weekStart.getDate() - weekDay);
+
+      const weekEnd = new Date(weekStart);
+      weekEnd.setDate(weekStart.getDate() + 6);
+
+      this.imgBackground.src = require("../assets/weekly_schedule/background.png");
+      await document.fonts.ready;
+      await new Promise((resolve, reject) => {
+        this.imgBackground.onload = () => resolve();
+        this.imgBackground.onerror = () => reject(new Error("Failed to load weekly schedule background"));
+      });
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(this.imgBackground, 0, 0, canvas.width, canvas.height);
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = '29px "Gobold Bold"';
+      const weekTitle = `Semana de ${formatPtDate(weekStart)} - ${formatPtDate(weekEnd)}`;
+      ctx.fillText(weekTitle, 14, 195);
+
+      drawEventBlock(form.event1, form.event1date, form.event1edition, form.event1games, 235);
+      drawEventBlock(form.event2, form.event2date, form.event2edition, form.event2games, 582);
 
       this.showSave = true;
 

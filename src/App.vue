@@ -2,10 +2,10 @@
   <img class="team-icarus" src="./assets/Icarus1.png" />
   <el-tabs v-model="activeTab" class="demo-tabs" >
     <el-tab-pane label="Top 3" name="top3" />
-    <el-tab-pane label="Thumbnails" name="thumbnails" />
+    <el-tab-pane label="Weekly Schedule" name="weekly-schedule" />
   </el-tabs>
   <Top3 v-show="activeTab === 'top3'" @generate="handleGenerateTop3"/>
-  <Thumbnails v-show="activeTab === 'thumbnails'" @generate="handleGenerateThumbnail"/>
+  <WeeklySchedule v-show="activeTab === 'weekly-schedule'" @generate="handleGenerateWeeklySchedule"/>
   <Canvas ref="canvas" />
 
   <!-- Isto é bem parvo-->
@@ -13,21 +13,24 @@
     The Bold Font Loader
   </div>
   <div class="bebasneue_loader">
-    Bebas Neue Loader asdsa
+    Bebas Neue Loader
+  </div>
+  <div class="gobold_loader">
+    Gobold Bold Loader
   </div>
 </template>
 
 <script>
 import Top3 from "./components/Top3.vue";
 import Canvas from "./components/Canvas.vue"
-import Thumbnails from './components/Thumbnails.vue';
+import WeeklySchedule from './components/WeeklySchedule.vue';
 
 export default {
   name: "App",
   components: {
     Top3,
-    Canvas,
-    Thumbnails
+    Canvas, 
+    WeeklySchedule
   },
   data() {
     return {
@@ -40,6 +43,9 @@ export default {
     },
     handleGenerateThumbnail(form) {
       this.$refs.canvas.generateThumbnail(form);
+    },
+    handleGenerateWeeklySchedule(form) {
+      this.$refs.canvas.generateWeeklySchedule(form);
     },
   },
 };
@@ -70,8 +76,15 @@ body {
   float: right;
 }
 
-
 @import url('https://fonts.cdnfonts.com/css/the-bold-font');
+
+@font-face {
+  font-family: 'Gobold Bold';
+  src: url('./assets/Gobold Bold.otf') format('opentype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
 
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
 
@@ -82,5 +95,9 @@ body {
 .bebasneue_loader {
   opacity: 0;
   font-family: 'Bebas Neue';
+}
+.gobold_loader {
+  opacity: 0;
+  font-family: 'Gobold Bold';
 }
 </style>
