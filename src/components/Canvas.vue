@@ -24,6 +24,24 @@ export default {
       qcLogo: new Image(),
       ifLogo: new Image(),
       bnbLogo: new Image(),
+      smashOne: new Image(),
+      rivals2One: new Image(),
+      sf6One: new Image(),
+      gbvsrOne: new Image(),
+      ggstOne: new Image(),
+      tekken8One: new Image(),
+      uni2One: new Image(),
+      tokonOne: new Image(),
+      avatarOne: new Image(),
+      smashTwo: new Image(),
+      rivals2Two: new Image(),
+      sf6Two: new Image(),
+      gbvsrTwo: new Image(),
+      ggstTwo: new Image(),
+      tekken8Two: new Image(),
+      uni2Two: new Image(),
+      tokonTwo: new Image(),
+      avatarTwo: new Image(),
       showSave: false,
     };
   },
@@ -40,6 +58,23 @@ export default {
     this.qcLogo.src = require("../assets/weekly_schedule/events/qc.png");
     this.ifLogo.src = require("../assets/weekly_schedule/events/if.png");
     this.bnbLogo.src = require("../assets/weekly_schedule/events/bnb.png");
+    this.smashOne.src = require("../assets/weekly_schedule/games/one/smash.png");
+    this.rivals2One.src = require("../assets/weekly_schedule/games/one/rivals2.png");
+    this.sf6One.src = require("../assets/weekly_schedule/games/one/sf6.png");
+    this.gbvsrOne.src = require("../assets/weekly_schedule/games/one/gbvsr.png");
+    this.ggstOne.src = require("../assets/weekly_schedule/games/one/ggst.png");
+    this.tekken8One.src = require("../assets/weekly_schedule/games/one/tekken8.png");
+    this.uni2One.src = require("../assets/weekly_schedule/games/one/uni2.png");
+    this.tokonOne.src = require("../assets/weekly_schedule/games/one/tokon.png");
+    this.avatarOne.src = require("../assets/weekly_schedule/games/one/avatar.png");
+    this.rivals2Two.src = require("../assets/weekly_schedule/games/two/rivals2.png");
+    this.sf6Two.src = require("../assets/weekly_schedule/games/two/sf6.png");
+    this.gbvsrTwo.src = require("../assets/weekly_schedule/games/two/gbvsr.png");
+    this.ggstTwo.src = require("../assets/weekly_schedule/games/two/ggst.png");
+    this.tekken8Two.src = require("../assets/weekly_schedule/games/two/tekken8.png");
+    this.uni2Two.src = require("../assets/weekly_schedule/games/two/uni2.png");
+    this.tokonTwo.src = require("../assets/weekly_schedule/games/two/tokon.png");
+    this.avatarTwo.src = require("../assets/weekly_schedule/games/two/avatar.png");
   },
   methods: {
     async generateTop3(form) {
@@ -359,8 +394,6 @@ export default {
       canvas.height = 900
       const ctx = canvas.getContext("2d");
 
-      console.log(form)
-
       const monthNames = [
         "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
         "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
@@ -368,21 +401,15 @@ export default {
       const weekdayNames = [
         "DOMINGO", "SEGUNDA", "TERÇA", "QUARTA", "QUINTA", "SEXTA", "SÁBADO"
       ];
-      const gameLabels = {
-        smash: "Smash Ultimate",
-        roa2: "Rivals 2",
-        sf6: "Street Fighter 6",
-        gbvsr: "Granblue Fantasy Versus Rising",
-        ggst: "Guilty Gear Strive",
-        tekken8: "Tekken 8",
-        uni2: "Under Night In-Birth Sys:Celes",
-      };
+
       const eventDetails = {
         "Quebra Comandos": { venue: "Quebra-Dados", city: "Porto", time: "19:00H", logo: "qcLogo" },
         "Invicta Fighters": { venue: "Quebra-Dados", city: "Porto", time: "14:30H", logo: "ifLogo" },
         "Smash Na Invicta": { venue: "Quebra-Dados", city: "Porto", time: "14:30H", logo: "ifLogo" },
         "Bujas & Braga": { venue: "Drawstep", city: "Braga", time: "15:00H", logo: "bnbLogo" },
       };
+
+      
 
       const parseDate = (value) => {
         if (!value) {
@@ -405,9 +432,6 @@ export default {
       const drawEventBlock = (eventName, eventDateString, eventEdition, selectedGames, blockTopY) => {
         const eventDate = parseDate(eventDateString);
         const eventInfo = eventDetails[eventName] || { venue: "", city: "", time: "", logo: null };
-        const games = Array.isArray(selectedGames)
-          ? selectedGames.map((gameKey) => gameLabels[gameKey] || gameKey)
-          : [];
 
         const dayNumber = eventDate ? String(eventDate.getDate()) : "--";
         const weekDay = eventDate ? weekdayNames[eventDate.getDay()] : "";
@@ -441,8 +465,14 @@ export default {
         }
 
         ctx.textAlign = "left";
-        ctx.font = '32px "Gobold Bold"';
-        ctx.fillText(games.length > 1 ? "JOGOS:" : "JOGO:", 1170, blockTopY + 92);
+        ctx.font = '26px "Gobold Bold"';
+        ctx.fillText(selectedGames.length > 1 ? "JOGOS:" : "JOGO:", 1170, blockTopY + 85);
+        if(selectedGames.length > 1) {
+          ctx.drawImage(this[selectedGames[0] + "Two"], 1150, blockTopY + 92);
+           ctx.drawImage(this[selectedGames[1] + "Two"], 1275, blockTopY + 92);
+        } else {
+          ctx.drawImage(this[selectedGames[0] + "One"], 1150, blockTopY + 92);
+        }
 
       };
 

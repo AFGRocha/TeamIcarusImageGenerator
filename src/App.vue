@@ -3,9 +3,13 @@
   <el-tabs v-model="activeTab" class="demo-tabs" >
     <el-tab-pane label="Top 3" name="top3" />
     <el-tab-pane label="Weekly Schedule" name="weekly-schedule" />
-  </el-tabs>
-  <Top3 v-show="activeTab === 'top3'" @generate="handleGenerateTop3"/>
-  <WeeklySchedule v-show="activeTab === 'weekly-schedule'" @generate="handleGenerateWeeklySchedule"/>
+  </el-tabs>  
+  <div v-show="activeTab === 'top3'">
+    <Top3 @generate="handleGenerateTop3"/>
+  </div>
+  <div v-show="activeTab === 'weekly-schedule'">
+    <WeeklySchedule @generate="handleGenerateWeeklySchedule"/>
+  </div>
   <Canvas ref="canvas" />
 
   <!-- Isto é bem parvo-->

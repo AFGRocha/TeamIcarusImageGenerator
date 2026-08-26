@@ -105,6 +105,8 @@
           { label: "Guilty Gear Strive", value: "ggst" },
           { label: "Tekken 8", value: "tekken8" },
           { label: "Under Night In-Birth Sys:Celes", value: "uni2" },
+          { label: "Marvel Tokon: Fighting Souls", value: "tokon" },
+          { label: "Avatar Legends: The Fighting Game", value: "avatar" },
         ],
       };
     },
