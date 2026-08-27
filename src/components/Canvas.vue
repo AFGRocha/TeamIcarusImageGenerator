@@ -42,6 +42,16 @@ export default {
       uni2Two: new Image(),
       tokonTwo: new Image(),
       avatarTwo: new Image(),
+      invictaFightersBanner: new Image(),
+      avatarIf: new Image(),
+      gbvsrIf: new Image(),
+      ggstIf: new Image(),
+      tekken8If: new Image(),
+      rivals2If: new Image(),
+      sf6If: new Image(),
+      smashIf: new Image(),
+      tokonIf: new Image(),
+      uni2If: new Image(),
       showSave: false,
     };
   },
@@ -75,6 +85,16 @@ export default {
     this.uni2Two.src = require("../assets/weekly_schedule/games/two/uni2.png");
     this.tokonTwo.src = require("../assets/weekly_schedule/games/two/tokon.png");
     this.avatarTwo.src = require("../assets/weekly_schedule/games/two/avatar.png");
+    this.smashIf.src = require("../assets/invicta_fighters/smash.png");
+    this.rivals2If.src = require("../assets/invicta_fighters/roa2.png");
+    this.sf6If.src = require("../assets/invicta_fighters/sf6.png");
+    this.gbvsrIf.src = require("../assets/invicta_fighters/gbvsr.png");
+    this.ggstIf.src = require("../assets/invicta_fighters/ggst.png");
+    this.tekken8If.src = require("../assets/invicta_fighters/tekken8.png");
+    this.uni2If.src = require("../assets/invicta_fighters/uni2.png");
+    this.tokonIf.src = require("../assets/invicta_fighters/tokon.png");
+    this.avatarIf.src = require("../assets/invicta_fighters/avatar.png");
+    this.invictaFightersBanner.src = require("../assets/invicta_fighters/overlay.png");
   },
   methods: {
     async generateTop3(form) {
@@ -508,6 +528,18 @@ export default {
 
       this.showSave = true;
 
+    },
+    async generateInvictaFightersBanner(form) {
+      const canvas = this.$refs.myCanvas;
+      canvas.width = 1600
+      canvas.height = 800
+      const ctx = canvas.getContext("2d");
+      console.log(form.games)
+      ctx.drawImage(this[form.games[0] + "If"], 1180, 265);
+      ctx.drawImage(this[form.games[1] + "If"], 1375, 265);
+      ctx.drawImage(this.invictaFightersBanner, 0, 0);
+
+      this.showSave = true;
     },
     save() {
       const dataURL = this.$refs.myCanvas.toDataURL();

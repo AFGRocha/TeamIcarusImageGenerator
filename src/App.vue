@@ -3,12 +3,16 @@
   <el-tabs v-model="activeTab" class="demo-tabs" >
     <el-tab-pane label="Top 3" name="top3" />
     <el-tab-pane label="Weekly Schedule" name="weekly-schedule" />
+    <el-tab-pane label="Invicta Fighters Banner" name="invicta-fighters-banner" />
   </el-tabs>  
   <div v-show="activeTab === 'top3'">
     <Top3 @generate="handleGenerateTop3"/>
   </div>
   <div v-show="activeTab === 'weekly-schedule'">
     <WeeklySchedule @generate="handleGenerateWeeklySchedule"/>
+  </div>
+    <div v-show="activeTab === 'invicta-fighters-banner'">
+    <InvictaFightersBanner @generate="handleGenerateInvictaFightersBanner"/>
   </div>
   <Canvas ref="canvas" />
 
@@ -28,13 +32,15 @@
 import Top3 from "./components/Top3.vue";
 import Canvas from "./components/Canvas.vue"
 import WeeklySchedule from './components/WeeklySchedule.vue';
+import InvictaFightersBanner from './components/InvictaFightersBanner.vue';
 
 export default {
   name: "App",
   components: {
     Top3,
     Canvas, 
-    WeeklySchedule
+    WeeklySchedule,
+    InvictaFightersBanner
   },
   data() {
     return {
@@ -50,6 +56,9 @@ export default {
     },
     handleGenerateWeeklySchedule(form) {
       this.$refs.canvas.generateWeeklySchedule(form);
+    },
+    handleGenerateInvictaFightersBanner(form) {
+      this.$refs.canvas.generateInvictaFightersBanner(form);
     },
   },
 };

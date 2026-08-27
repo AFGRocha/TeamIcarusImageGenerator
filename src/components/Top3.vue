@@ -221,9 +221,6 @@ import cotwCharNames from "../characters/cotw_char_list.json";
 import twoxkoCharNames from "../characters/2xko_char_list.json";
 import avatarCharNames from "../characters/avatar_char_list.json";
 
-const TOP3_FORM_STORAGE_KEY = "team-icarus.top3-form";
-const shouldPersistForm = process.env.NODE_ENV === "development";
-
 export default {
   name: "Top3",
   data() {
@@ -245,33 +242,6 @@ export default {
       currentCast: [],
       color: ""
     };
-  },
-  created() {
-    if (!shouldPersistForm) {
-      localStorage.removeItem(TOP3_FORM_STORAGE_KEY);
-      return;
-    }
-
-    const savedForm = localStorage.getItem(TOP3_FORM_STORAGE_KEY);
-
-    if (!savedForm) return;
-
-    try {
-      this.form = { ...this.form, ...JSON.parse(savedForm) };
-      this.onGameSelect();
-    } catch (error) {
-      localStorage.removeItem(TOP3_FORM_STORAGE_KEY);
-    }
-  },
-  watch: {
-    form: {
-      deep: true,
-      handler(form) {
-        if (!shouldPersistForm) return;
-
-        localStorage.setItem(TOP3_FORM_STORAGE_KEY, JSON.stringify(form));
-      },
-    },
   },
   methods: {
     onGameSelect() {
